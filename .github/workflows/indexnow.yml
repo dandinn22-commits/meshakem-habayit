@@ -1,0 +1,19 @@
+# שולח את עמודי האתר ל-IndexNow (Bing ועוד) אוטומטית אחרי כל עדכון באתר.
+name: IndexNow
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "**.html"
+      - "sitemap.xml"
+  workflow_dispatch:
+
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # מחכים ש-Hostinger יסיים לפרסם את השינוי לפני השליחה
+      - run: sleep 120
+      - run: python3 tools/indexnow.py
