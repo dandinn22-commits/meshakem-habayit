@@ -20,4 +20,7 @@ def run(root):
         h=h.replace("<head>\n","<head>\n"+GTAG,1) if "<head>\n" in h else h.replace("<head>","<head>\n"+GTAG,1)
         open(f,"w",encoding="utf-8").write(h); n+=1
     print("gtag added to",n,"pages")
+    # האצה לטלפון: גופנים מקומיים ותמונות קטנות (tools/speed.py)
+    sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+    import speed; speed.run(root)
 if __name__=="__main__": run(sys.argv[1])

@@ -21,10 +21,12 @@
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>שיקום מבנים מסוכנים במרכז | הסרת צו מבנה מסוכן | משקם הבית</title>
+<link rel="preload" as="image" href="img/hero-960.webp" imagesrcset="img/hero-640.webp 640w, img/hero-960.webp 960w, img/hero-1280.webp 1280w, img/hero-1920.webp 1920w" imagesizes="100vw" fetchpriority="high">
+<!-- fonts:local -->
+<link rel="preload" href="/assets/fonts/secular-one-hebrew-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/assistant-hebrew-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:'Secular One';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/secular-one-hebrew-400-normal.woff2) format('woff2');unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}@font-face{font-family:'Secular One';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/secular-one-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Assistant';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/assistant-hebrew-400-normal.woff2) format('woff2');unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}@font-face{font-family:'Assistant';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/assistant-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Assistant';font-style:normal;font-weight:600;font-display:swap;src:url(/assets/fonts/assistant-hebrew-600-normal.woff2) format('woff2');unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}@font-face{font-family:'Assistant';font-style:normal;font-weight:600;font-display:swap;src:url(/assets/fonts/assistant-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Assistant';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/assistant-hebrew-700-normal.woff2) format('woff2');unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}@font-face{font-family:'Assistant';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/assistant-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Assistant';font-style:normal;font-weight:800;font-display:swap;src:url(/assets/fonts/assistant-hebrew-800-normal.woff2) format('woff2');unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}@font-face{font-family:'Assistant';font-style:normal;font-weight:800;font-display:swap;src:url(/assets/fonts/assistant-latin-800-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style>
 <meta name="description" content="משקם הבית - שיקום וחיזוק מבנים במרכז כבר 16 שנה. הסרת צו מבנה מסוכן, שיקום עמודים ומרפסות, חיזוק בסיבי פחמן. הערכה ראשונית ובדיקה בבניין בחינם וללא התחייבות.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Secular+One&family=Assistant:wght@400;600;700;800&display=swap">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -377,7 +379,7 @@ form{position:relative}
 
 <!-- HERO -->
 <section class="hx">
-  <img class="hx-bg" src="img/hero.jpg" width="1920" height="1085" alt="צוות שיקום ומהנדס בודקים עיבוי עמוד בטון בקומת העמודים של בניין מגורים" fetchpriority="high">
+  <img class="hx-bg" src="img/hero.jpg" srcset="img/hero-640.webp 640w, img/hero-960.webp 960w, img/hero-1280.webp 1280w, img/hero-1920.webp 1920w" sizes="100vw" width="1920" height="1085" alt="צוות שיקום ומהנדס בודקים עיבוי עמוד בטון בקומת העמודים של בניין מגורים" fetchpriority="high">
   <div class="hx-shade" aria-hidden="true"></div>
   <div class="wrap hx-grid">
     <div class="hx-copy">
@@ -419,7 +421,7 @@ form{position:relative}
     <div class="tour">
       <div class="tour-img" id="tourImg">
         <div class="tour-frame"><div class="tour-zoom" id="tourZoom">
-        <img src="img/building.jpg" srcset="img/building.jpg 1600w, img/building-2x.jpg 2048w" sizes="(max-width:900px) 100vw, 66vw" width="1600" height="1062" alt="בניין מגורים ישן על עמודים עם מעקה גג סדוק, מרפסת מתפוררת, סדק אלכסוני בקיר, עמוד הרוס וחיפוי אבן חסר" loading="lazy">
+        <img src="img/building.jpg" srcset="img/building-800.webp 800w, img/building-1200.webp 1200w, img/building-1600.webp 1600w" sizes="(max-width:900px) 100vw, 66vw" width="1600" height="1062" alt="בניין מגורים ישן על עמודים עם מעקה גג סדוק, מרפסת מתפוררת, סדק אלכסוני בקיר, עמוד הרוס וחיפוי אבן חסר" loading="lazy">
         <button class="spot" type="button" data-i="1" style="left:20.5%;top:7.5%" aria-label="נקודה 1: מעקה גג סדוק">1</button>
         <button class="spot" type="button" data-i="2" style="left:29.5%;top:17%" aria-label="נקודה 2: רטיבות וכתמי מים">2</button>
         <button class="spot" type="button" data-i="3" style="left:43%;top:50%" aria-label="נקודה 3: מרפסת מתפוררת">3</button>
@@ -460,7 +462,7 @@ form{position:relative}
     <div class="hazards">
 
       <article class="hz">
-        <img src="img/column.jpg" width="900" height="605" alt="עמוד בטון סדוק עם ברזל זיון חלוד חשוף" loading="lazy">
+        <img src="img/column.jpg" srcset="img/column-480.webp 480w, img/column-640.webp 640w, img/column-900.webp 900w" sizes="(max-width:700px) 92vw, 450px" width="900" height="605" alt="עמוד בטון סדוק עם ברזל זיון חלוד חשוף" loading="lazy">
         <div class="hz-body">
           <span class="risk">סכנה גבוהה</span>
           <h3>עמודים סדוקים וברזל חשוף</h3>
@@ -470,7 +472,7 @@ form{position:relative}
       </article>
 
       <article class="hz">
-        <img src="img/balcony.jpg" width="900" height="605" alt="תחתית מרפסת מתפוררת עם ברזל חלוד וכתמי חלודה" loading="lazy">
+        <img src="img/balcony.jpg" srcset="img/balcony-480.webp 480w, img/balcony-640.webp 640w, img/balcony-900.webp 900w" sizes="(max-width:700px) 92vw, 450px" width="900" height="605" alt="תחתית מרפסת מתפוררת עם ברזל חלוד וכתמי חלודה" loading="lazy">
         <div class="hz-body">
           <span class="risk">סכנה גבוהה</span>
           <h3>תחתית מרפסת מתפוררת</h3>
@@ -480,7 +482,7 @@ form{position:relative}
       </article>
 
       <article class="hz">
-        <img src="img/tiles.jpg" width="900" height="605" alt="חיפוי אבן בחזית עם אריחים חסרים ואריח תלוי רופף" loading="lazy">
+        <img src="img/tiles.jpg" srcset="img/tiles-480.webp 480w, img/tiles-640.webp 640w, img/tiles-900.webp 900w" sizes="(max-width:700px) 92vw, 450px" width="900" height="605" alt="חיפוי אבן בחזית עם אריחים חסרים ואריח תלוי רופף" loading="lazy">
         <div class="hz-body">
           <span class="risk">סכנה לעוברי אורח</span>
           <h3>אריחי שיש וחיפוי רופפים</h3>
@@ -490,7 +492,7 @@ form{position:relative}
       </article>
 
       <article class="hz">
-        <img src="img/parapet.jpg" width="900" height="605" alt="מעקה גג עם סדק אופקי בבסיסו וברזל חשוף" loading="lazy">
+        <img src="img/parapet.jpg" srcset="img/parapet-480.webp 480w, img/parapet-640.webp 640w, img/parapet-900.webp 900w" sizes="(max-width:700px) 92vw, 450px" width="900" height="605" alt="מעקה גג עם סדק אופקי בבסיסו וברזל חשוף" loading="lazy">
         <div class="hz-body">
           <span class="risk">סכנה גבוהה</span>
           <h3>מעקה גג נוטה או סדוק</h3>
@@ -500,7 +502,7 @@ form{position:relative}
       </article>
 
       <article class="hz">
-        <img src="img/crack.jpg" width="900" height="605" alt="סדק אלכסוני מדורג בקיר חיצוני ליד חלון" loading="lazy">
+        <img src="img/crack.jpg" srcset="img/crack-480.webp 480w, img/crack-640.webp 640w, img/crack-900.webp 900w" sizes="(max-width:700px) 92vw, 450px" width="900" height="605" alt="סדק אלכסוני מדורג בקיר חיצוני ליד חלון" loading="lazy">
         <div class="hz-body">
           <span class="risk">דורש בדיקת מהנדס</span>
           <h3>סדק אלכסוני בקיר</h3>
@@ -510,7 +512,7 @@ form{position:relative}
       </article>
 
       <article class="hz">
-        <img src="img/ceiling.jpg" width="900" height="605" alt="תקרת חדר מדרגות עם בטון מתקלף וברזל חשוף" loading="lazy">
+        <img src="img/ceiling.jpg" srcset="img/ceiling-480.webp 480w, img/ceiling-640.webp 640w, img/ceiling-900.webp 900w" sizes="(max-width:700px) 92vw, 450px" width="900" height="605" alt="תקרת חדר מדרגות עם בטון מתקלף וברזל חשוף" loading="lazy">
         <div class="hz-body">
           <span class="risk">סכנה לדיירים</span>
           <h3>תקרה מתקלפת בחדר מדרגות או במקלט</h3>
