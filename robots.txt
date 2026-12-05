@@ -9,6 +9,8 @@ User-agent: ClaudeBot
 User-agent: Claude-SearchBot
 User-agent: PerplexityBot
 User-agent: Google-Extended
+User-agent: meta-webindexer
+User-agent: meta-externalagent
 Allow: /
 Disallow: /toda/
 
