@@ -5,9 +5,7 @@ from cities import CITIES
 from guides import GUIDES
 R=sys.argv[1]; DOMAIN="https://meshakemhabayit.com"
 src=open(f"{R}/index.html",encoding="utf-8").read()
-css=src[src.index("<style>")+7:src.index("</style>")]
-os.makedirs(f"{R}/assets",exist_ok=True)
-open(f"{R}/assets/site.css","w",encoding="utf-8").write(css)
+# assets/site.css הוא קובץ מקור: עורכים אותו ישירות, והבנייה לא נוגעת בו.
 header=src[src.index("<header>"):src.index('<div class="tape" aria-hidden="true"></div>')+len('<div class="tape" aria-hidden="true"></div>')]
 header=header.replace('href="#top"','href="/"').replace('href="#','href="/#')
 footer=src[src.index("<footer>"):src.index("</footer>")+9]
@@ -26,8 +24,9 @@ def page(c):
     desc=f"שיקום וחיזוק מבנים ב{n}: הסרת צו מבנה מסוכן, שיקום עמודים ומרפסות. 16 שנות ניסיון, הערכה ובדיקה בבניין בחינם. שלחו תמונה ונחזור תוך שעה."
     url=f"{DOMAIN}/shikum-mivnim/{c['slug']}/"
     faqs=c["faq"]+[(f"כמה עולה שיקום מבנה ב{n}?","המחיר תלוי במספר הליקויים, בגובה הבניין ובדרך הגישה. אחרי שתשלחו תמונות ניתן טווח מחיר ראשוני בחינם, והצעה מדויקת אחרי בדיקה בבניין, שגם היא בחינם.")]
-    ld=[{"@context":"https://schema.org","@type":"GeneralContractor","name":"משקם הבית","url":DOMAIN+"/","telephone":"+972-53-619-4330","areaServed":{"@type":"City","name":n},
-         "description":f"שיקום וחיזוק מבנים והסרת צו מבנה מסוכן ב{n}"},
+    ld=[{"@context":"https://schema.org","@type":"Service","@id":url+"#service","name":f"שיקום מבנים ב{n}","serviceType":"שיקום מבנים","url":url,
+         "description":f"שיקום וחיזוק מבנים והסרת צו מבנה מסוכן ב{n}","areaServed":{"@type":"City","name":n},
+         "provider":{"@type":"GeneralContractor","@id":DOMAIN+"/#business","name":"משקם הבית","url":DOMAIN+"/","telephone":"+972-53-619-4330","email":"meshakemhabayit@gmail.com","image":DOMAIN+"/img/hero.jpg"}},
         {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in faqs]},
         {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
           {"@type":"ListItem","position":1,"name":"דף הבית","item":DOMAIN+"/"},
