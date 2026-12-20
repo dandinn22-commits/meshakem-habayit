@@ -5,6 +5,7 @@ from guides import GUIDES
 from cities import CITIES
 R=sys.argv[1]; DOMAIN="https://meshakemhabayit.com"; esc=html.escape
 DEFAULT_DATE="2026-10-18"
+SITE_DATE="2026-12-17"  # עדכון אחרון של דף הבית ועמודי הערים (לעדכן כשמשנים אותם)
 MONTHS=["ינואר","פברואר","מרץ","אפריל","מאי","יוני","יולי","אוגוסט","ספטמבר","אוקטובר","נובמבר","דצמבר"]
 def gdate(g): return g.get("date",DEFAULT_DATE)
 def hdate(d): y,m,dd=d.split("-"); return f"{int(dd)} ב{MONTHS[int(m)-1]} {y}"
@@ -99,7 +100,7 @@ def guide(g):
     faq=g["faq"]
     ld=[{"@context":"https://schema.org","@type":"Article","headline":g["title"],"description":g["desc"],"image":f"{DOMAIN}/img/{g['img'][0]}",
          "datePublished":gdate(g),"dateModified":gdate(g),"inLanguage":"he","mainEntityOfPage":url,
-         "author":{"@type":"Organization","name":"משקם הבית","url":DOMAIN+"/"},"publisher":{"@type":"Organization","name":"משקם הבית","logo":{"@type":"ImageObject","url":DOMAIN+"/apple-touch-icon.png"}}},
+         "author":{"@type":"Organization","@id":DOMAIN+"/#business","name":"משקם הבית","url":DOMAIN+"/"},"publisher":{"@type":"Organization","@id":DOMAIN+"/#business","name":"משקם הבית","logo":{"@type":"ImageObject","url":DOMAIN+"/apple-touch-icon.png"}}},
         {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in faq]},
         {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
           {"@type":"ListItem","position":1,"name":"דף הבית","item":DOMAIN+"/"},
@@ -161,9 +162,15 @@ idx=HEAD.format(title="מדריכים לשיקום מבנים ולוועדי ב�
   <div class="wrap"><ul class="g-list">{cards()}</ul></div>
 </section>'''+tail()
 open(f"{R}/madrich/index.html","w",encoding="utf-8").write(idx)
+# homepage: list of all guides, between the guides markers
+home=open(f"{R}/index.html",encoding="utf-8").read()
+A,B="<!-- guides:start -->","<!-- guides:end -->"
+i,j=home.index(A)+len(A),home.index(B)
+home=home[:i]+"\n"+"".join(f'      <li><a href="/madrich/{g["slug"]}/">{esc(g["title"])}</a></li>\n' for g in GUIDES)+"      "+home[j:]
+open(f"{R}/index.html","w",encoding="utf-8").write(home)
 # sitemap
 latest=max([DEFAULT_DATE]+[gdate(g) for g in GUIDES])
-urls=[(DOMAIN+"/",DEFAULT_DATE),(DOMAIN+"/madrich/",latest)]+[(f"{DOMAIN}/madrich/{g['slug']}/",gdate(g)) for g in GUIDES]+[(f"{DOMAIN}/shikum-mivnim/{c['slug']}/",DEFAULT_DATE) for c in CITIES]+[(DOMAIN+"/privacy.html",DEFAULT_DATE),(DOMAIN+"/accessibility.html",DEFAULT_DATE)]
+urls=[(DOMAIN+"/",SITE_DATE),(DOMAIN+"/madrich/",latest)]+[(f"{DOMAIN}/madrich/{g['slug']}/",gdate(g)) for g in GUIDES]+[(f"{DOMAIN}/shikum-mivnim/{c['slug']}/",SITE_DATE) for c in CITIES]+[(DOMAIN+"/privacy.html",DEFAULT_DATE),(DOMAIN+"/accessibility.html",DEFAULT_DATE)]
 open(f"{R}/sitemap.xml","w",encoding="utf-8").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+"".join(f"  <url><loc>{u}</loc><lastmod>{d}</lastmod></url>\n" for u,d in urls)+"</urlset>\n")
 # llms.txt: short guide to the site for AI engines
 llms=f"""# משקם הבית
